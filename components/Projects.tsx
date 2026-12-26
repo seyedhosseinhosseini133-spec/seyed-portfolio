@@ -1,12 +1,18 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
-import { X, ExternalLink, Github } from 'lucide-react'
+import { useEffect, useRef, useState, ReactNode } from 'react'
+import { AnimatePresence, motion, MotionValue, useScroll, useTransform } from 'framer-motion'
+import { X, ExternalLink, Github, Download } from 'lucide-react'
 import { useApp } from './Providers'
-import { H2 } from './ui'
+import { H2, Tilt3D } from './ui'
 import { PROJECTS } from '@/lib/data'
 
 const grad = (c: [string, string]) => `linear-gradient(135deg,${c[0]},${c[1]})`
+
+/* vertical parallax wave for the horizontally-scrolling cards */
+function CardWave({ i, progress, className, children }: { i: number; progress: MotionValue<number>; className?: string; children: ReactNode }) {
+  const y = useTransform(progress, [0, 1], [i % 2 ? 26 : -26, i % 2 ? -26 : 26])
+  return <motion.div style={{ y }} className={className}>{children}</motion.div>
+}
 
 export default function Projects() {
   const { t, lang, rtl } = useApp()
@@ -31,14 +37,26 @@ export default function Projects() {
         <div className="px-[6vw]"><H2>{t('projT')}</H2></div>
         <motion.div ref={track} style={{ x }} className="flex w-max gap-5 px-[6vw] will-change-transform">
           {PROJECTS.map((p, i) => (
-            <motion.button key={i} onClick={() => setSel(i)} whileHover={{ y: -8 }} className={`glass group w-[78vw] overflow-hidden text-start md:w-[420px] ${i % 2 ? 'mt-8' : ''}`}>
-              <motion.div layoutId={`pv${i}`} className="relative grid aspect-[16/10] place-items-center overflow-hidden text-4xl font-extrabold text-white/90" style={{ background: grad(p.c) }}>
-                <span aria-hidden className="absolute px-4 text-center">{p[lang].n}</span>
-                {p.img && <img src={p.img} alt={p[lang].n} decoding="async" onError={e => { e.currentTarget.style.opacity = '0' }} className="relative h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />}
-              </motion.div>
-              <div className="p-5"><h3 className="font-bold">{p[lang].n}</h3><p className="my-1.5 mb-3 text-sm text-mu">{p[lang].d}</p>
-                <div className="flex flex-wrap gap-1.5">{p.tech.map(x => <span key={x} className="rounded-full border border-[var(--bd)] px-2.5 py-0.5 text-xs">{x}</span>)}</div></div>
-            </motion.button>
+            <CardWave key={i} i={i} progress={scrollYProgress} className={`w-[78vw] shrink-0 md:w-[420px] ${i % 2 ? 'mt-8' : ''}`}>
+              <Tilt3D max={7} scale={1.015} innerClassName="rounded-[26px]">
+                <motion.button onClick={() => setSel(i)} whileHover={{ y: -8 }} className="glass group w-full overflow-hidden text-start">
+                  <motion.div layoutId={`pv${i}`} className="relative grid aspect-[16/10] place-items-center overflow-hidden text-4xl font-extrabold text-white/90" style={{ background: grad(p.c) }}>
+                    <span aria-hidden className="absolute px-4 text-center">{p[lang].n}</span>
+                    {p.img && <img src={p.img} alt={p[lang].n} decoding="async" onError={e => { e.currentTarget.style.opacity = '0' }} className="relative h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.05]" />}
+                  </motion.div>
+                  <div className="p-5"><h3 className="font-bold">{p[lang].n}</h3><p className="my-1.5 mb-3 text-sm text-mu">{p[lang].d}</p>
+                    <div className="flex flex-wrap gap-1.5">{p.tech.map(x => <span key={x} className="rounded-full border border-[var(--bd)] px-2.5 py-0.5 text-xs">{x}</span>)}</div></div>
+                </motion.button>
+                {p.dl && (
+                  <a
+                    href={p.dl} target="_blank" rel="noopener noreferrer"
+                    className="grad-b mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[13px] font-bold transition hover:brightness-110 active:scale-95"
+                  >
+                    <Download size={16} /> {t('dl')}
+                  </a>
+                )}
+              </Tilt3D>
+            </CardWave>
           ))}
         </motion.div>
       </div>
@@ -58,6 +76,7 @@ export default function Projects() {
                 <div className="flex flex-wrap gap-3">
                   {o.demo && o.demo !== '#' && <a href={o.demo} target="_blank" rel="noopener" className="grad-b inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><ExternalLink size={16} />{t('live')}</a>}
                   {o.code && o.code !== '#' && <a href={o.code} target="_blank" rel="noopener" className="glass inline-flex items-center gap-2 !rounded-full px-6 py-3 font-semibold"><Github size={16} />{t('src')}</a>}
+                  {o.dl && <a href={o.dl} target="_blank" rel="noopener" className="grad-b inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><Download size={16} />{t('dl')}</a>}
                 </div>
               </div>
             </motion.div>

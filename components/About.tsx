@@ -1,10 +1,14 @@
 'use client'
 import { useApp } from './Providers'
-import { Reveal, H2 } from './ui'
+import { Reveal, H2, Tilt3D } from './ui'
 export default function About() {
   const { t } = useApp()
   const Card = ({ h, p, cls }: { h: string; p: string; cls: string }) => (
-    <Reveal className={cls}><div className="glass h-full p-7"><h3 className="mb-2 font-bold text-ac">{t(h)}</h3><p className="text-mu">{t(p)}</p></div></Reveal>
+    <Reveal className={cls}>
+      <Tilt3D className="h-full" max={7} scale={1.02} innerClassName="rounded-[26px]">
+        <div className="glass h-full p-7"><h3 className="mb-2 font-bold text-ac">{t(h)}</h3><p className="text-mu">{t(p)}</p></div>
+      </Tilt3D>
+    </Reveal>
   )
   return (
     <section id="about" className="px-[6vw] py-28">

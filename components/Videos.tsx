@@ -2,7 +2,7 @@
 import { useRef, useState } from 'react'
 import { Play, Pause, Maximize } from 'lucide-react'
 import { useApp } from './Providers'
-import { Reveal, H2 } from './ui'
+import { Reveal, H2, Parallax } from './ui'
 import { VIDEOS } from '@/lib/data'
 function Player({ v }: { v: (typeof VIDEOS)[number] }) {
   const { t, lang } = useApp()
@@ -32,7 +32,7 @@ export default function Videos() {
   return (
     <section id="videos" className="px-[6vw] py-28">
       <Reveal><H2>{t('vidT')}</H2></Reveal>
-      <div className="grid gap-5 md:grid-cols-2">{VIDEOS.map((v, i) => <Reveal key={i} delay={i * .1}><Player v={v} /></Reveal>)}</div>
+      <div className="grid gap-5 md:grid-cols-2">{VIDEOS.map((v, i) => <Reveal key={i} delay={i * .1}><Parallax y={i % 2 ? 16 : -16}><Player v={v} /></Parallax></Reveal>)}</div>
     </section>
   )
 }

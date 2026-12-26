@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { useApp } from './Providers'
-import { Reveal, H2 } from './ui'
+import { Reveal, H2, Tilt3D } from './ui'
 import { SKILLS } from '@/lib/data'
 export default function Skills() {
   const { t } = useApp()
@@ -18,10 +18,12 @@ export default function Skills() {
           const v = lv[n] ?? d
           return (
             <Reveal key={n} delay={(i % 4) * .06}>
-              <motion.div whileHover={{ y: -6 }} className="glass grid gap-2.5 p-5">
-                <div className="flex justify-between font-semibold"><span>{n}</span><small className="text-mu">{v}%</small></div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bd)]"><motion.i initial={{ width: 0 }} whileInView={{ width: `${v}%` }} viewport={{ once: true }} transition={{ duration: 1.3, ease: [.2, .7, .2, 1] }} className="block h-full rounded-full bg-gradient-to-r from-ac to-ac2" /></div>
-              </motion.div>
+              <Tilt3D max={8} scale={1.03} innerClassName="rounded-[26px]">
+                <motion.div whileHover={{ y: -6 }} className="glass grid gap-2.5 p-5">
+                  <div className="flex justify-between font-semibold"><span>{n}</span><small className="text-mu">{v}%</small></div>
+                  <div className="h-1.5 overflow-hidden rounded-full bg-[var(--bd)]"><motion.i initial={{ width: 0 }} whileInView={{ width: `${v}%` }} viewport={{ once: true }} transition={{ duration: 1.3, ease: [.2, .7, .2, 1] }} className="block h-full rounded-full bg-gradient-to-r from-ac to-ac2" /></div>
+                </motion.div>
+              </Tilt3D>
             </Reveal>
           )
         })}

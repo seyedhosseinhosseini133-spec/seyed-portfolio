@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useApp } from './Providers'
-import { Reveal, H2 } from './ui'
+import { Reveal, H2, Tilt3D } from './ui'
 import { GALLERY } from '@/lib/data'
 const grad = (g: (typeof GALLERY)[number]) => `linear-gradient(135deg,${g.c[0]},${g.c[1]})`
 export default function Gallery() {
@@ -22,9 +22,11 @@ export default function Gallery() {
       <div className="columns-2 gap-3.5 md:columns-3">
         {GALLERY.map((g, n) => (
           <Reveal key={n} delay={(n % 3) * .08} className="mb-3.5 break-inside-avoid">
-            <motion.button layoutId={`g${n}`} onClick={() => setI(n)} whileHover={{ scale: 1.02 }} aria-label={`Photo ${n + 1}`} className="group block w-full overflow-hidden rounded-3xl" style={{ aspectRatio: `${g.w} / ${g.h}`, background: grad(g) }}>
-              {g.src && <img src={g.src} alt={`Photo ${n + 1}`} loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none' }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />}
-            </motion.button>
+            <Tilt3D max={6} scale={1.03} innerClassName="rounded-3xl">
+              <motion.button layoutId={`g${n}`} onClick={() => setI(n)} aria-label={`Photo ${n + 1}`} className="group block w-full overflow-hidden rounded-3xl" style={{ aspectRatio: `${g.w} / ${g.h}`, background: grad(g) }}>
+                {g.src && <img src={g.src} alt={`Photo ${n + 1}`} loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none' }} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />}
+              </motion.button>
+            </Tilt3D>
           </Reveal>
         ))}
       </div>
