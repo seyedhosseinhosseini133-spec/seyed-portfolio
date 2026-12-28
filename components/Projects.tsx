@@ -47,34 +47,6 @@ export default function Projects() {
                   <div className="p-5"><h3 className="font-bold">{p[lang].n}</h3><p className="my-1.5 mb-3 text-sm text-mu">{p[lang].d}</p>
                     <div className="flex flex-wrap gap-1.5">{p.tech.map(x => <span key={x} className="rounded-full border border-[var(--bd)] px-2.5 py-0.5 text-xs">{x}</span>)}</div></div>
                 </motion.button>
-                {(p.dl || p.bazaar || (p.demo && p.demo !== '#')) && (
-                  <div className="mt-3 flex gap-2">
-                    {p.demo && p.demo !== '#' && (
-                      <a
-                        href={p.demo} target="_blank" rel="noopener noreferrer"
-                        className="grad-b inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-bold transition hover:brightness-110 active:scale-95"
-                      >
-                        <ExternalLink size={16} /> {t('live')}
-                      </a>
-                    )}
-                    {p.dl && (
-                      <a
-                        href={p.dl} download="jadidvand-v2.apk"
-                        className="grad-b inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-[13px] font-bold transition hover:brightness-110 active:scale-95"
-                      >
-                        <Download size={16} /> {t('dl')}
-                      </a>
-                    )}
-                    {p.bazaar && (
-                      <a
-                        href={p.bazaar} target="_blank" rel="noopener noreferrer"
-                        className="glass inline-flex flex-1 items-center justify-center gap-2 !rounded-full px-4 py-2.5 text-[13px] font-bold transition hover:-translate-y-0.5 active:scale-95"
-                      >
-                        <ExternalLink size={16} /> {t('bazaar')}
-                      </a>
-                    )}
-                  </div>
-                )}
               </Tilt3D>
             </CardWave>
           ))}
@@ -96,7 +68,7 @@ export default function Projects() {
                 <div className="flex flex-wrap gap-3">
                   {o.demo && o.demo !== '#' && <a href={o.demo} target="_blank" rel="noopener" className="grad-b inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><ExternalLink size={16} />{t('live')}</a>}
                   {o.code && o.code !== '#' && <a href={o.code} target="_blank" rel="noopener" className="glass inline-flex items-center gap-2 !rounded-full px-6 py-3 font-semibold"><Github size={16} />{t('src')}</a>}
-                  {o.dl && <a href={o.dl} download="jadidvand-v2.apk" className="grad-b inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><Download size={16} />{t('dl')}</a>}
+                  {o.dl && <a href={o.dl} download="jadidvand-v9-arm.apk" className="grad-b inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold"><Download size={16} />{t('dl')}</a>}
                   {o.bazaar && <a href={o.bazaar} target="_blank" rel="noopener" className="glass inline-flex items-center gap-2 !rounded-full px-6 py-3 font-semibold"><ExternalLink size={16} />{t('bazaar')}</a>}
                 </div>
               </div>

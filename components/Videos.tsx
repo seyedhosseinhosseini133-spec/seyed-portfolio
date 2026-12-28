@@ -1,8 +1,9 @@
 'use client'
 import { useRef, useState } from 'react'
+import { motion } from 'framer-motion'
 import { Play, Pause, Maximize } from 'lucide-react'
 import { useApp } from './Providers'
-import { Reveal, H2, Parallax } from './ui'
+import { Reveal, H2 } from './ui'
 import { VIDEOS } from '@/lib/data'
 function Player({ v }: { v: (typeof VIDEOS)[number] }) {
   const { t, lang } = useApp()
@@ -30,9 +31,32 @@ function Player({ v }: { v: (typeof VIDEOS)[number] }) {
 export default function Videos() {
   const { t } = useApp()
   return (
-    <section id="videos" className="px-[6vw] py-28">
-      <Reveal><H2>{t('vidT')}</H2></Reveal>
-      <div className="grid gap-5 md:grid-cols-2">{VIDEOS.map((v, i) => <Reveal key={i} delay={i * .1}><Parallax y={i % 2 ? 16 : -16}><Player v={v} /></Parallax></Reveal>)}</div>
+    <section id="videos" className="py-28">
+      <div className="px-[6vw]"><Reveal><H2>{t('vidT')}</H2></Reveal></div>
+      {/* horizontal carousel: swipe / shift+scroll on desktop */}
+      <div className="no-bar flex snap-x snap-mandatory gap-5 overflow-x-auto px-[6vw] pb-6">
+        {VIDEOS.map((v, i) => (
+          <Reveal key={i} delay={i * .1} className="w-[84vw] shrink-0 snap-start sm:w-[62vw] md:w-[440px]">
+            <motion.div whileHover={{ y: -8 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>
+              <Player v={v} />
+            </motion.div>
+          </Reveal>
+        ))}
+      </div>
+      {/* animated swipe hint */}
+      <div className="flex items-center justify-center gap-2 px-[6vw] text-xs text-mu">
+        <motion.span
+          aria-hidden
+          animate={{ x: [-4, 4, -4] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >‹</motion.span>
+        <span>{t('scroll')}</span>
+        <motion.span
+          aria-hidden
+          animate={{ x: [4, -4, 4] }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        >›</motion.span>
+      </div>
     </section>
   )
 }
